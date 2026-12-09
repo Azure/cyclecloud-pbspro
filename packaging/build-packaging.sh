@@ -30,5 +30,5 @@ make dist
 mv "$OPENPBS_DIST" "$HOME/rpmbuild/SOURCES/"
 cp -f openpbs.spec "$HOME/rpmbuild/SPECS/"
 cd "$HOME/rpmbuild/SPECS"
-rpmbuild -ba openpbs.spec 
+rpmbuild -ba --define 'pbs_release 0%{?dist}' openpbs.spec
 
