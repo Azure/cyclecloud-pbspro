@@ -13,13 +13,13 @@ if [[ "$ID" == "almalinux" && ( "$VERSION_ID" == "9" || "$VERSION_ID" == 9.* ) ]
   dnf config-manager --set-enabled crb
 fi
 
-yum install -y rpmdevtools
+dnf install -y rpmdevtools
 rpmdev-setuptree
 
 # Install other build deps
-yum install -y gcc gcc-c++ make rpm-build autoconf automake libtool libtool-ltdl-devel hwloc-devel libX11-devel libXt-devel libedit-devel libical-devel ncurses-devel perl postgresql-devel postgresql-contrib python3-devel tcl-devel tk-devel swig zlib-devel expat-devel openssl-devel libXext libXft
-yum install -y expat libedit postgresql-server python3 sendmail sudo tcl tk libical
-yum install -y python3-pip which net-tools wget
+dnf install -y gcc gcc-c++ make rpm-build autoconf automake libtool libtool-ltdl-devel hwloc-devel libX11-devel libXt-devel libedit-devel libical-devel ncurses-devel perl postgresql-devel postgresql-contrib python3-devel tcl-devel tk-devel swig zlib-devel expat-devel openssl-devel libXext libXft
+dnf install -y expat libedit postgresql-server python3 sendmail sudo tcl tk libical
+dnf install -y python3-pip which net-tools wget
 wget -O "$OPENPBS_PKG" "$DOWNLOAD_URL"
 tar xzf "$OPENPBS_PKG"
 
