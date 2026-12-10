@@ -8,9 +8,14 @@ DOWNLOAD_URL="https://github.com/openpbs/openpbs/archive/refs/tags/v${OPENPBS_VE
 
 # see https://openpbs.atlassian.net/wiki/spaces/PBSPro/pages/13991940/Building+PBS+Pro+Using+rpmbuild
 . /etc/os-release
-if [[ "$ID" == "almalinux" && ( "$VERSION_ID" == "9" || "$VERSION_ID" == 9.* ) ]]; then
+if [[ "$ID" == "almalinux" ]]; then
+  case "$VERSION_ID" in
+    8|8.*) build_repo=powertools ;;
+    9|9.*) build_repo=crb ;;
+    *) echo "Unsupported AlmaLinux version: $VERSION_ID" >&2; exit 1 ;;
+  esac
   dnf install -y dnf-plugins-core
-  dnf config-manager --set-enabled crb
+  dnf config-manager --set-enabled "$build_repo"
 fi
 
 dnf install -y rpmdevtools
